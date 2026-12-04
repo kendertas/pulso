@@ -1,0 +1,96 @@
+<Window x:Class="Pulso.Widget" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Pulso" Width="322" SizeToContent="Height" ShowInTaskbar="False" WindowStyle="None" ResizeMode="NoResize" AllowsTransparency="True" Background="Transparent" Foreground="#F3F1F8" FontFamily="Segoe UI" UseLayoutRounding="True" WindowStartupLocation="Manual">
+ <Window.Resources>
+  <Style TargetType="TextBlock">
+   <Setter Property="Opacity" Value="{DynamicResource WidgetTextOpacity}"/>
+  </Style>
+  <Style x:Key="Section" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+   <Setter Property="Foreground" Value="{StaticResource Muted}"/><Setter Property="FontSize" Value="10"/><Setter Property="FontWeight" Value="SemiBold"/>
+  </Style>
+  <ControlTemplate x:Key="DiskBarTemplate" TargetType="ProgressBar">
+   <Border x:Name="PART_Track" Background="#373742" CornerRadius="2">
+    <Border x:Name="PART_Indicator" HorizontalAlignment="Left" CornerRadius="2" Background="{TemplateBinding Foreground}"/>
+   </Border>
+  </ControlTemplate>
+ </Window.Resources>
+ <Grid>
+  <Grid x:Name="Backdrop" IsHitTestVisible="False">
+   <Border Background="#191A22" BorderBrush="#4A4659" BorderThickness="1" CornerRadius="13"/>
+   <StackPanel Margin="15,11,15,14" VerticalAlignment="Top">
+    <Border Height="{Binding ActualHeight, ElementName=WidgetHeader}"/>
+    <Border Background="#272632" CornerRadius="8" Margin="0,9,0,0"
+            Height="{Binding ActualHeight, ElementName=CpuSection}" Visibility="{Binding Visibility, ElementName=CpuSection}"/>
+   </StackPanel>
+  </Grid>
+  <Border Padding="15,11,15,14">
+  <StackPanel>
+   <Grid x:Name="WidgetHeader" MouseLeftButtonDown="DragHeader" Background="Transparent">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Border Width="25" Height="25" CornerRadius="7" Background="#B6A2FF"><Path Data="M 0,8 L 4,8 7,1 10,14 13,6 16,6" Stroke="#28213D" StrokeThickness="1.9" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+     <TextBlock Text="Pulso" Margin="8,0,0,1" FontSize="18" FontWeight="SemiBold"/>
+    </StackPanel>
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+     <Button x:Name="SettingsButton" Style="{StaticResource IconButton}" ToolTip="Impostazioni" AutomationProperties.Name="Impostazioni" Click="OpenSettings"><TextBlock Opacity="1" FontFamily="Segoe MDL2 Assets" Text="&#xE713;" FontSize="15"/></Button>
+     <Button Style="{StaticResource IconButton}" ToolTip="Chiudi widget" AutomationProperties.Name="Chiudi widget" Click="ExitWidget"><Path Data="M 1,1 L 10,10 M 10,1 L 1,10" Stroke="#B8B6C5" StrokeThickness="1.5"/></Button>
+    </StackPanel>
+   </Grid>
+   <Border x:Name="CpuSection" Padding="11,7" Margin="0,9,0,0">
+    <Grid><StackPanel><TextBlock Text="UTILIZZO CPU" Style="{StaticResource Section}"/>
+     <TextBlock x:Name="CpuText" Text="…" FontSize="28" FontWeight="SemiBold" LineHeight="32" LineStackingStrategy="BlockLineHeight"/>
+    </StackPanel>
+    <Canvas Width="135" Height="32" HorizontalAlignment="Right" VerticalAlignment="Center" ClipToBounds="True" ToolTip="Utilizzo CPU negli ultimi 60 secondi">
+     <Path Data="M 0,30 L 135,30 M 0,15 L 135,15" Stroke="#494454" StrokeThickness="0.6" StrokeDashArray="3 4"/>
+     <Polyline x:Name="Trace" Stroke="#B6A2FF" StrokeThickness="1.7" StrokeLineJoin="Round"/>
+    </Canvas></Grid>
+   </Border>
+   <StackPanel x:Name="RamSection">
+   <Grid Margin="0,10,0,0">
+    <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+    <StackPanel VerticalAlignment="Center">
+     <Grid Margin="0,0,0,4"><TextBlock Text="MEMORIA RAM" Style="{StaticResource Section}"/><TextBlock x:Name="RamPct" HorizontalAlignment="Right" FontSize="11" FontWeight="SemiBold"/></Grid>
+     <Border Height="4" Background="#373742" CornerRadius="2"><Border x:Name="RamBar" HorizontalAlignment="Left" CornerRadius="2" Width="0"/></Border>
+    </StackPanel>
+    <Button x:Name="TrimRamButton" Grid.Column="1" Margin="7,0,0,0" Width="44" Height="23" Style="{StaticResource IconButton}" Background="#302D3C"
+            AutomationProperties.Name="Libera RAM di Pulso" ToolTip="Riduci la RAM occupata da Pulso" Click="TrimRam">
+     <TextBlock Text="Libera" Opacity="1" FontSize="11" Foreground="#D6CBFF"/>
+    </Button>
+   </Grid>
+   <UniformGrid Columns="3" Margin="0,4,0,0">
+    <StackPanel><TextBlock Text="Usata" FontSize="10" Foreground="{StaticResource Muted}"/><TextBlock x:Name="RamUsed" FontSize="13" FontWeight="SemiBold" Text="…"/></StackPanel>
+    <StackPanel><TextBlock Text="Libera" FontSize="10" Foreground="{StaticResource Muted}"/><TextBlock x:Name="RamFree" FontSize="13" FontWeight="SemiBold" Text="…"/></StackPanel>
+    <StackPanel HorizontalAlignment="Right"><TextBlock Text="Totale" FontSize="10" Foreground="{StaticResource Muted}"/><TextBlock x:Name="RamTotal" FontSize="13" FontWeight="SemiBold" Text="…"/></StackPanel>
+   </UniformGrid>
+   <TextBlock x:Name="RamFeedback" Visibility="Collapsed" Margin="0,3,0,0" FontSize="11"
+              Foreground="{StaticResource Muted}" AutomationProperties.LiveSetting="Polite"/>
+   </StackPanel>
+   <StackPanel x:Name="StorageSection" Visibility="Collapsed" Margin="0,9,0,0">
+   <Border x:Name="StorageDivider" Height="1" Background="{StaticResource Line}" Margin="0,0,0,8"/>
+   <TextBlock Text="ARCHIVIAZIONE" Style="{StaticResource Section}"/>
+   <ScrollViewer MaxHeight="153" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+    <StackPanel><StackPanel x:Name="VolumePanel"/><StackPanel x:Name="RatePanel" Margin="0,3,0,0"/></StackPanel>
+   </ScrollViewer>
+   </StackPanel>
+   <StackPanel x:Name="TemperatureSection" Visibility="Collapsed" Margin="0,8,0,0">
+   <Border x:Name="TemperatureDivider" Height="1" Background="{StaticResource Line}" Margin="0,0,0,7"/>
+   <TextBlock Text="TEMPERATURE" Style="{StaticResource Section}"/>
+   <ScrollViewer MaxHeight="94" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"><UniformGrid x:Name="TempPanel" Columns="3" Margin="0,4,0,0"/></ScrollViewer>
+   </StackPanel>
+   <StackPanel x:Name="FanSection" Visibility="Collapsed" Margin="0,8,0,0">
+    <Border x:Name="FanDivider" Height="1" Background="{StaticResource Line}" Margin="0,0,0,7"/>
+    <TextBlock Text="VENTOLE" Style="{StaticResource Section}"/>
+    <ScrollViewer MaxHeight="84" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+     <ItemsControl x:Name="FanList">
+      <ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate><DataTemplate>
+       <StackPanel Orientation="Horizontal" Margin="0,3,4,0">
+        <TextBlock Style="{StaticResource {x:Type TextBlock}}" Text="{Binding Name}" FontSize="11" Foreground="{StaticResource Muted}" VerticalAlignment="Center"/>
+        <TextBlock Style="{StaticResource {x:Type TextBlock}}" Text="{Binding Reading}" Foreground="{Binding Ink}" FontSize="12" FontWeight="SemiBold" Margin="6,0,0,0"/>
+       </StackPanel>
+      </DataTemplate></ItemsControl.ItemTemplate>
+     </ItemsControl>
+    </ScrollViewer>
+   </StackPanel>
+  </StackPanel>
+  </Border>
+ </Grid>
+</Window>

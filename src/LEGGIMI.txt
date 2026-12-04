@@ -1,0 +1,32 @@
+Pulso per Windows x64
+
+Installa .NET Desktop Runtime 8 x64 per Windows, quindi apri Pulso.exe.
+Trascina la barra del titolo per spostare il widget. La rotella apre le impostazioni.
+
+Premi Libera accanto alla barra della RAM per chiedere a Windows di recuperare memoria da Pulso. Il widget mostra per cinque secondi la RAM disponibile sul PC prima e dopo il clic. Il valore risente anche delle altre attività del PC e Pulso può ricaricare le pagine quando gli servono.
+
+In Impostazioni → Visibilità puoi regolare l’opacità del widget e quella del testo da 0% a 100%. Attiva Solo sfondo per regolare separatamente lo sfondo con il primo cursore e le scritte con il secondo. Con la casella deselezionata, l’opacità del testo si combina con quella dell’intero widget. L’anteprima è immediata. Salva mantiene la scelta anche al riavvio. Annulla ripristina quella precedente. Puoi sempre aprire le impostazioni dal menu dell’icona nell’area di notifica.
+
+Sui PC che espongono i tachimetri tramite l’interfaccia Alienware AWCC, Pulso legge gli RPM delle singole ventole ogni 5 secondi. In Visibilità puoi selezionarle una per una. In Soglie e colori scegli Velocità ventole per impostare i colori. La sezione compare solo se ci sono ventole rilevate e selezionate. Windows può richiedere i permessi di amministratore per accedere a questi sensori.
+
+Quando Pulso è aperto, la sua icona si trova nell’area di notifica vicino all’orologio, anche tra le icone nascoste. Un clic mostra o nasconde il widget. Il clic destro apre il menu con Impostazioni ed Esci da Pulso. La X sul widget chiude l’applicazione.
+
+In Impostazioni → Visibilità scegli se mostrare l’utilizzo della CPU, la memoria RAM e la temperatura di ciascun dispositivo. La temperatura della CPU ha una casella indipendente dall’utilizzo CPU. Premi Salva per ridimensionare il widget in base alle voci selezionate. Se nascondi tutte le misure e tutti i dischi, resta la barra del titolo con la rotella delle impostazioni.
+
+In Impostazioni → Dischi scegli Valori in GB oppure Barra colorata. La barra indica la percentuale di spazio occupato e usa i colori della misura Spazio usato. Passa il puntatore sulla barra per leggere anche i GB usati, liberi e totali. Le caselle Volumi visibili controllano le righe dello spazio. Nella colonna a destra puoi scegliere separatamente per quali dischi mostrare le velocità di lettura e scrittura. Premi Salva per applicare le modifiche. Con tutte le caselle deselezionate, il widget nasconde la sezione Archiviazione.
+
+Per avviare Pulso con accesso ai sensori, seleziona “Avvia come amministratore all’accesso” e premi Salva. Windows può chiederti conferma durante la configurazione. L’attività pianificata apre Pulso con privilegi elevati ai successivi accessi del tuo account amministratore, anche a batteria. Per disattivarla, togli la spunta e salva. Se annulli la richiesta di Windows, resta valida la scelta precedente.
+
+Ogni misura ha due soglie e tre colori. Il valore esattamente uguale alla prima soglia appartiene alla prima fascia, quello uguale alla seconda appartiene alla seconda fascia. Puoi scegliere i colori facendo clic sui campioni. Le soglie di RAM e spazio disco sono percentuali della capacità totale, anche quando la quantità è visualizzata in GB. Le regole di spazio e velocità si applicano a tutti i dischi. Le dimensioni sono espresse in GB e TB decimali. La lettura e la scrittura sono espresse in MB/s decimali.
+
+La CPU e la RAM si aggiornano ogni 2 secondi, insieme ai contatori di lettura e scrittura per disco fisico. I volumi montati si aggiornano ogni 12 secondi, le temperature ogni 3 secondi. Passa il puntatore sull'etichetta del volume per vedere i percorsi di montaggio e la capacità totale, oppure sulla temperatura per il dispositivo e il sensore di origine.
+
+Le temperature provengono da LibreHardwareMonitor 0.9.6. Per un sensore che mostra N/D, consulta le indicazioni nelle impostazioni della temperatura. Il driver PawnIO e i privilegi amministrativi possono essere necessari per leggere alcuni sensori. Disponibilità e supporto variano per dispositivo e driver.
+
+Le preferenze vengono salvate in %LOCALAPPDATA%\Pulso\settings.json. Quando attivi l’avvio automatico, Pulso installa una copia in Programmi\Pulso e registra un’attività per il tuo account. Il passaggio dall’avvio standard della vecchia versione rimuove la precedente voce di avvio dopo la conferma.
+
+Per compilare i sorgenti dalla cartella principale del repository su Windows con un SDK .NET compatibile, esegui
+dotnet publish src/Pulso.csproj -c Release -o release
+
+I riferimenti e le licenze delle librerie sono in Licenze.txt e nella finestra Impostazioni.
+
